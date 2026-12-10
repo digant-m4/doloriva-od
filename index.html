@@ -341,7 +341,7 @@ noscript{display:block;padding:20px;text-align:center}
 const CFG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbw_sz2SsItw6Tn89osgj2ZECbrhu07-VwojzYsjJoz3Mc-MkZG9MrKGgFCVZTLTmhUaSQ/exec",   // Google Apps Script web-app URL (or your own server). Leave empty = test mode (data NOT saved).
   ARTICLE_URL: "https://doi.org/10.29011/2688-7460.100255",
-  SUMMARY_URL: "",   // optional: link to the 1-page study summary PDF; shown on the thank-you screen
+  SUMMARY: {uz:"summary_uz.pdf", ru:"summary_ru.pdf", en:"summary_en.pdf"},   // 1-page study summary PDFs (same folder as this page); button on the thank-you screen
   PRIVACY_URL: "",   // optional: link to the privacy notice; shown next to the consent text
   CONSENT_VERSION: "v1-2026-12"
 };
@@ -411,8 +411,8 @@ uz:{
    ["Boshqa tadqiqotlar ham bormi?","Boshqa mahsulot bilan o‘tkazilgan alohida ikki tomonlama ko‘r RKTda (n=400, 30 kun) siqilish neyralgiyalarida nukleotidlar + B12 kombinatsiyasi faqat B12 bilan solishtirilgan; mualliflar kombinatsiyani xavfsiz va samarali deb baholagan.³ Mahsulot va dozalar boshqacha, shuning uchun bu — sinf darajasidagi qo‘shimcha dalil, DOLORIVA OD uchun to‘g‘ridan-to‘g‘ri emas."],
    ["Tadqiqotdagi mahsulot DOLORIVA OD ga qanchalik mos?","Konsepsiya bir xil: ikki nukleotid + B1, B6, B12 + D3. Aniq tarkib va ishlab chiqaruvchi farq qiladi (PHSD, Qspine), shuning uchun natijalar «o‘xshash tarkibli kompleks» sifatida keltiriladi. DOLORIVA OD kuniga 60 mg nukleotid beradi; ayrim mahsulotlarda ko‘proq. Bevosita solishtiruvchi tadqiqot yo‘q, shuning uchun ustunlik ham, ekvivalentlik ham da’vo qilinmaydi."],
    ["Qancha vaqt qabul qilinadi?","RKTda kapsula 3 oy davomida har kuni qabul qilingan. Qadoqda 30 kapsula (1 oy) bor; qabul muddatini shifokor belgilaydi."]],
-  fTag:"Ilmiy materiallar", fH:"Tadqiqot xulosasini oling",
-  fP:"Faqat ism va mutaxassislik majburiy (*). Telefon yoki Telegram — ixtiyoriy. Zandra vakili tadqiqot xulosasini topshiradi va yangi ilmiy materiallarni yuboradi.",
+  fTag:"Ilmiy materiallar", fH:"Bir sahifalik xulosani oling",
+  fP:"Faqat ism va mutaxassislik majburiy (*). Telefon yoki Telegram — ixtiyoriy. Xulosani darhol yuklab olasiz; Zandra vakili yangi ilmiy materiallarni yuboradi.",
   lName:"Ism va familiya *", lSpec:"Mutaxassislik *", lRegion:"Viloyat / shahar — ixtiyoriy", lWork:"Ish joyi (shifoxona, klinika) — ixtiyoriy", lPhone:"Telefon yoki Telegram — ixtiyoriy",
   specs:["Nevrolog","Endokrinolog","Terapevt / umumiy amaliyot shifokori","Ichki kasalliklar shifokori","Reabilitolog","Ortoped-travmatolog","Neyroxirurg","Boshqa"],
   regions:["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg‘ona","Jizzax","Xorazm","Namangan","Navoiy","Qashqadaryo","Qoraqalpog‘iston","Samarqand","Sirdaryo","Surxondaryo"],
@@ -422,10 +422,10 @@ uz:{
   privacy:"Maxfiylik siyosati",
   eName:"Ism va familiyani kiriting", eReq:"Tanlang", ePhone:"Telefon (9 raqam) yoki @telegram kiriting", eConsent:"Davom etish uchun rozilik kerak", eRepContact:"Vakil bog‘lanishi uchun telefon yoki Telegram kiriting",
   submit:"Yuborish",
-  thT:"Rahmat!", thP:"Ma’lumotlaringiz qabul qilindi. Zandra vakili siz bilan bog‘lanadi va tadqiqot xulosasini topshiradi.",
+  thT:"Rahmat!", thP:"Ma’lumotlaringiz qabul qilindi. Xulosani quyidagi tugma orqali yuklab oling. Zandra vakili siz bilan bog‘lanadi.",
   thOffline:"Internet yo‘q: ma’lumotlar telefoningizda saqlandi va aloqa paydo bo‘lganda avtomatik yuboriladi.",
   thBtn:"To‘liq maqolani ochish",
-  thP2:"Ma’lumotlaringiz qabul qilindi. Rahmat!", stickyT:"Tadqiqot xulosasini oling", stickyS:"20 soniya", ctaT:"Tadqiqot xulosasini saqlab qo‘ying", ctaP:"Faqat ism va mutaxassislik kerak. Telefon ixtiyoriy.", ctaBtn:"Xulosani olish",
+  thP2:"Ma’lumotlaringiz qabul qilindi. Xulosani quyidagi tugma orqali yuklab oling.", stickyT:"Bir sahifalik xulosani oling", stickyS:"20 soniya", ctaT:"Bir sahifalik xulosani saqlab qo‘ying", ctaP:"Faqat ism va mutaxassislik kerak. Telefon ixtiyoriy.", ctaBtn:"Xulosani olish",
   testMode:"Test rejimi: ma’lumotlar saqlanmaydi (ENDPOINT sozlanmagan).",
   foot1:"Oziq-ovqat qo‘shimchasi. Dori vositasi emas. Faqat tibbiyot mutaxassislari uchun.",
   ref1:"¹ Trăistaru MR va boshq. J Family Med Prim Care Open Acc. 2024;8:255. doi:10.29011/2688-7460.100255. Tadqiqotda nukleotidlar va B1, B6, B12, D3 vitaminlari bo‘lgan o‘xshash kompleks (PHSD) o‘rganilgan; DOLORIVA OD bilan bir xil emas. Ruminiyadagi 2 markaz, 3 oy, ochiq reestrda ro‘yxatdan o‘tmagan; guruhlar orasidagi VAS farqi 0,9 ball.",
@@ -483,8 +483,8 @@ ru:{
    ["Есть ли другие исследования?","В отдельном двойном слепом РКИ с другим продуктом (n=400, 30 дней) при компрессионных невралгиях комбинация нуклеотидов + B12 сравнивалась только с B12; авторы оценили комбинацию как безопасную и эффективную.³ Продукт и дозы другие, поэтому это дополнительные данные на уровне класса, а не прямое доказательство для DOLORIVA OD."],
    ["Насколько исследуемый продукт соответствует DOLORIVA OD?","Концепция одна: два нуклеотида + B1, B6, B12 + D3. Точный состав и производитель различаются (PHSD, Qspine), поэтому результаты приводятся для «комплекса сходного состава». DOLORIVA OD даёт 60 мг нуклеотидов в сутки; у некоторых продуктов больше. Прямых сравнительных исследований нет, поэтому не утверждается ни превосходство, ни эквивалентность."],
    ["Как долго принимать?","В РКИ капсулу принимали ежедневно 3 месяца. В упаковке 30 капсул (1 месяц); длительность приёма определяет врач."]],
-  fTag:"Научные материалы", fH:"Получите резюме исследования",
-  fP:"Обязательны только имя и специальность (*). Телефон или Telegram — по желанию. Представитель Zandra передаст резюме исследования и пришлёт новые научные материалы.",
+  fTag:"Научные материалы", fH:"Получите резюме на 1 странице",
+  fP:"Обязательны только имя и специальность (*). Телефон или Telegram — по желанию. Резюме вы скачаете сразу; представитель Zandra пришлёт новые научные материалы.",
   lName:"Фамилия и имя *", lSpec:"Специальность *", lRegion:"Область / город — по желанию", lWork:"Место работы (больница, клиника) — по желанию", lPhone:"Телефон или Telegram — по желанию",
   specs:["Невролог","Эндокринолог","Терапевт / врач общей практики","Врач-интернист","Реабилитолог","Ортопед-травматолог","Нейрохирург","Другое"],
   regions:["г. Ташкент","Ташкентская область","Андижан","Бухара","Фергана","Джизак","Хорезм","Наманган","Навои","Кашкадарья","Каракалпакстан","Самарканд","Сырдарья","Сурхандарья"],
@@ -494,10 +494,10 @@ ru:{
   privacy:"Политика конфиденциальности",
   eName:"Введите фамилию и имя", eReq:"Выберите", ePhone:"Введите телефон (9 цифр) или @telegram", eConsent:"Для продолжения нужно согласие", eRepContact:"Чтобы представитель мог связаться, укажите телефон или Telegram",
   submit:"Отправить",
-  thT:"Спасибо!", thP:"Данные получены. Представитель Zandra свяжется с вами и передаст резюме исследования.",
+  thT:"Спасибо!", thP:"Данные получены. Скачайте резюме по кнопке ниже. Представитель Zandra свяжется с вами.",
   thOffline:"Нет интернета: данные сохранены на телефоне и будут отправлены автоматически, когда появится связь.",
   thBtn:"Открыть полную статью",
-  thP2:"Данные получены. Спасибо!", stickyT:"Получите резюме исследования", stickyS:"20 секунд", ctaT:"Сохраните резюме исследования", ctaP:"Нужны только имя и специальность. Телефон — по желанию.", ctaBtn:"Получить резюме",
+  thP2:"Данные получены. Скачайте резюме по кнопке ниже.", stickyT:"Получите резюме на 1 странице", stickyS:"20 секунд", ctaT:"Сохраните резюме на 1 странице", ctaP:"Нужны только имя и специальность. Телефон — по желанию.", ctaBtn:"Получить резюме",
   testMode:"Тестовый режим: данные не сохраняются (ENDPOINT не задан).",
   foot1:"Пищевая добавка. Не является лекарственным средством. Только для специалистов здравоохранения.",
   ref1:"¹ Trăistaru MR et al. J Family Med Prim Care Open Acc. 2024;8:255. doi:10.29011/2688-7460.100255. В исследовании изучался сходный комплекс нуклеотидов и витаминов B1, B6, B12, D3 (PHSD); он не идентичен DOLORIVA OD. Два центра в Румынии, 3 месяца, не зарегистрировано в открытом реестре; разница между группами по ВАШ 0,9 балла.",
@@ -555,8 +555,8 @@ en:{
    ["Is there other supporting research?","In a separate double-blind RCT with a different product (n=400, 30 days) in compressive neuralgias, a nucleotide + B12 combination was compared with B12 alone; the authors judged the combination safe and effective.³ The product and doses differ, so this is class-level supporting evidence, not direct evidence for DOLORIVA OD."],
    ["How closely does the study product match DOLORIVA OD?","The concept is the same: two nucleotides + B1, B6, B12 + D3. The exact composition and manufacturer differ (PHSD, Qspine), so results are reported for a “complex of similar composition”. DOLORIVA OD provides 60 mg of nucleotides a day; some products contain more. There is no head-to-head study, so neither superiority nor equivalence is claimed."],
    ["How long is it taken?","In the RCT the capsule was taken daily for 3 months. The pack holds 30 capsules (1 month); the physician decides the duration of use."]],
-  fTag:"Scientific materials", fH:"Get the study summary",
-  fP:"Only name and specialty are required (*). Phone or Telegram is optional. A Zandra representative will hand over the study summary and send new scientific materials.",
+  fTag:"Scientific materials", fH:"Get the 1-page summary",
+  fP:"Only name and specialty are required (*). Phone or Telegram is optional. You can download the summary right away; a Zandra representative will send new scientific materials.",
   lName:"Full name *", lSpec:"Specialty *", lRegion:"Region / city — optional", lWork:"Workplace (hospital, clinic) — optional", lPhone:"Phone or Telegram — optional",
   specs:["Neurologist","Endocrinologist","General practitioner","Internal medicine physician","Rehabilitation specialist","Orthopaedic surgeon / traumatologist","Neurosurgeon","Other"],
   regions:["Tashkent city","Tashkent region","Andijan","Bukhara","Fergana","Jizzakh","Khorezm","Namangan","Navoi","Kashkadarya","Karakalpakstan","Samarkand","Syrdarya","Surkhandarya"],
@@ -566,10 +566,10 @@ en:{
   privacy:"Privacy policy",
   eName:"Enter your full name", eReq:"Select one", ePhone:"Enter a phone number (9 digits) or @telegram", eConsent:"Consent is needed to continue", eRepContact:"Enter a phone or Telegram so the representative can reach you",
   submit:"Submit",
-  thT:"Thank you!", thP:"Your details have been received. A Zandra representative will contact you and hand over the study summary.",
+  thT:"Thank you!", thP:"Your details have been received. Download the summary with the button below. A Zandra representative will contact you.",
   thOffline:"No internet: your details are saved on this phone and will be sent automatically when you are back online.",
   thBtn:"Open the full article",
-  thP2:"Your details have been received. Thank you!", stickyT:"Get the study summary", stickyS:"20 seconds", ctaT:"Keep the study summary", ctaP:"Only name and specialty are needed. Phone is optional.", ctaBtn:"Get the summary",
+  thP2:"Your details have been received. Download the summary with the button below.", stickyT:"Get the 1-page summary", stickyS:"20 seconds", ctaT:"Keep the 1-page summary", ctaP:"Only name and specialty are needed. Phone is optional.", ctaBtn:"Get the summary",
   testMode:"Test mode: data is not saved (ENDPOINT not set).",
   foot1:"Food supplement. Not a medicinal product. For healthcare professionals only.",
   ref1:"¹ Trăistaru MR et al. J Family Med Prim Care Open Acc. 2024;8:255. doi:10.29011/2688-7460.100255. The study examined a similar complex of nucleotides and vitamins B1, B6, B12, D3 (PHSD); it is not identical to DOLORIVA OD. Two centres in Romania, 3 months, not registered in a public registry; VAS difference between groups 0.9 points.",
@@ -629,7 +629,7 @@ function applyLang(){
   fillSelect("spec", T.uz.specs, t("specs")); fillSelect("region", T.uz.regions, t("regions"));
   // links
   $("articleBtn").href = CFG.ARTICLE_URL;
-  const sb = $("summaryBtn"); sb.href = CFG.SUMMARY_URL || CFG.ARTICLE_URL; sb.textContent = CFG.SUMMARY_URL ? ({ru:"Скачать резюме (PDF)",en:"Download the summary (PDF)",uz:"Xulosani yuklab olish (PDF)"}[LANG]) : t("thBtn");
+  const sb = $("summaryBtn"); sb.href = CFG.SUMMARY[LANG]; sb.textContent = {ru:"Скачать резюме (PDF)",en:"Download the summary (PDF)",uz:"Xulosani yuklab olish (PDF)"}[LANG];
   const pl = $("privacyLink"); if(CFG.PRIVACY_URL){ pl.href = CFG.PRIVACY_URL; pl.style.display="inline"; }
   $("testBanner").classList.toggle("show", !CFG.ENDPOINT);
   requestAnimationFrame(layoutRail);
@@ -764,7 +764,7 @@ form.addEventListener("submit", async ev => {
   track("form_submit",{contact: hasContact ? "yes":"no"});
   try{ localStorage.setItem("dlv_done","1"); }catch(e){}
   done = true; sticky.classList.remove("show");
-  form.style.display = "none"; $("thanks").classList.add("show");
+  form.style.display = "none"; $("thanks").classList.add("show"); const fp=document.querySelector('[data-i="fP"]'); if(fp) fp.style.display="none";
   const tp = $("thP"); tp.dataset.i = hasContact ? "thP" : "thP2"; tp.textContent = t(tp.dataset.i);
   $("offlineNote").style.display = (!sent && CFG.ENDPOINT) ? "block" : "none";
   $("sheetBody").scrollTop = 0;
