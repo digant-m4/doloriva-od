@@ -79,14 +79,6 @@ sup{font-size:.7em}
 .ref{font-size:12px;color:var(--muted)}
 
 /* hook */
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.opt{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff;border-radius:12px;padding:14px 8px;font-size:18px;cursor:pointer;min-height:52px;transition:all .2s}
-.opt:active{transform:scale(.98)}
-.opt.sel{border-color:var(--blue);background:rgba(63,169,245,.16)}
-.opt.right{border-color:#4fd18b;background:rgba(79,209,139,.15)}
-.opt:disabled{cursor:default}
-.reveal{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.reveal.show{display:block}
 .big{font-size:56px;font-weight:700;line-height:1;background:linear-gradient(90deg,#ff6aa8,#F26B21);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* single stat */
@@ -224,14 +216,8 @@ noscript{display:block;padding:20px;text-align:center}
       <div class="node warm"></div>
       <div class="tag" data-i="hookTag"></div>
       <div class="card" style="margin-top:6px">
-        <h3 data-i="hookQ" style="font-size:16px;font-weight:500;line-height:1.4"></h3>
-        <div class="opts" id="hookOpts"></div>
-        <div class="reveal" id="reveal">
-          <div class="big"><span id="bigNum">0</span>%</div>
-          <p style="margin-top:6px" data-i="revealA"></p>
-          <p class="mini" data-i="revealB"></p>
-          <p class="mini" style="margin-top:6px"><span data-i="hookCta"></span></p>
-        </div>
+        <div class="big"><span id="bigNum">−39</span>%</div>
+        <p style="margin-top:8px" data-i="revealA"></p>
       </div>
     </section>
 
@@ -381,12 +367,8 @@ uz:{
   sub:"Nukleotidlar · B1 · B6 · B12 · D3 — kuniga 1 kapsula",
   chips:["RKT","247 bemor","3 oy"],
   cue:"Pastga suring",
-  hookTag:"Taxmin qilib ko‘ring",
-  hookQ:"Randomizatsiyalangan tadqiqotda (247 bemor) o‘xshash kompleks va reabilitatsiya bilan og‘riq shiddati 3 oyda o‘rtacha necha foizga kamaydi?",
-  hookOpts:["16%","21%","31%","39%"],
-  revealA:"Og‘riq shiddati (VAS) 3 oyda o‘rtacha shuncha kamaydi.¹",
-  revealB:"Platsebo + reabilitatsiya guruhida: −27% · p<0,001",
-  hookCta:"Tadqiqot qanday o‘tkazilgan? Pastga suring.",
+  hookTag:"Bilasizmi?",
+  revealA:"Og‘riq shiddati (VAS) 3 oyda o‘rtacha shuncha kamaydi. O‘xshash kompleks, randomizatsiyalangan tadqiqot, 247 bemor.¹",
   s1Tag:"1 · Nima uchun nerv?",
   s1H:"Standart yondashuvdan keyin ham og‘riq saqlanishi mumkin",
   s1P:"Birlamchi bo‘g‘indagi 609 nafar bemorni kuzatgan ATLAS kohortasida (orqa bilan bog‘liq oyoq og‘rig‘i va siyatika) 12 oydan keyin bemorlarning 55 foizida ahvol yaxshilangan: nogironlik kamida 30 foizga kamaygan.²",
@@ -456,12 +438,8 @@ ru:{
   sub:"Нуклеотиды · B1 · B6 · B12 · D3 — 1 капсула в день",
   chips:["РКИ","247 пациентов","3 месяца"],
   cue:"Прокрутите вниз",
-  hookTag:"Попробуйте угадать",
-  hookQ:"В рандомизированном исследовании (247 пациентов): на сколько процентов в среднем снизилась интенсивность боли за 3 месяца при приёме сходного комплекса и реабилитации?",
-  hookOpts:["16%","21%","31%","39%"],
-  revealA:"Интенсивность боли (ВАШ) за 3 месяца снизилась в среднем на столько.¹",
-  revealB:"В группе плацебо + реабилитация: −27% · p<0,001",
-  hookCta:"Как проводилось исследование? Прокрутите вниз.",
+  hookTag:"Знаете ли вы?",
+  revealA:"Интенсивность боли (ВАШ) за 3 месяца в среднем снизилась на столько. Сходный комплекс, рандомизированное исследование, 247 пациентов.¹",
   s1Tag:"1 · Почему нерв?",
   s1H:"Боль может сохраняться и после стандартного подхода",
   s1P:"В когорте ATLAS (609 пациентов первичного звена, боль в ноге, связанная со спиной, и ишиас) через 12 месяцев улучшение отмечено у 55% пациентов: нарушение функции снизилось не менее чем на 30%.²",
@@ -531,12 +509,8 @@ en:{
   sub:"Nucleotides · B1 · B6 · B12 · D3 — 1 capsule a day",
   chips:["RCT","247 patients","3 months"],
   cue:"Scroll down",
-  hookTag:"Take a guess",
-  hookQ:"In a randomised trial (247 patients), by what percentage did average pain intensity fall over 3 months with a similar complex plus rehabilitation?",
-  hookOpts:["16%","21%","31%","39%"],
-  revealA:"Average fall in pain intensity (VAS) over 3 months.¹",
-  revealB:"In the placebo + rehabilitation group: −27% · p<0.001",
-  hookCta:"How was the study run? Scroll down.",
+  hookTag:"Did you know?",
+  revealA:"Average fall in pain intensity (VAS) over 3 months. Similar complex, randomised trial, 247 patients.¹",
   s1Tag:"1 · Why the nerve?",
   s1H:"Pain can persist even after the standard approach",
   s1P:"In the ATLAS cohort (609 primary-care patients with back-related leg pain and sciatica), 55% had improved at 12 months: disability fell by at least 30%.²",
@@ -634,12 +608,6 @@ function applyLang(){
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
   ["uz","ru","en"].forEach(l=>$("l-"+l).classList.toggle("on", LANG===l));
   $("chips").innerHTML = t("chips").map((c,i)=> i===1 ? `<span class="chip"><b>${c.split(" ")[0]}</b> ${c.split(" ").slice(1).join(" ")}</span>` : `<span class="chip">${c}</span>`).join("");
-  // hook options
-  const ho = $("hookOpts"); const was = guess;
-  ho.innerHTML = ""; t("hookOpts").forEach(v => {
-    const b = document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=v; b.onclick=()=>chooseGuess(v,b); ho.appendChild(b);
-  });
-  if(was){ markGuess(was); }
   // split bar labels
   $("splitA").textContent = t("s1a");
   // ingredients
@@ -680,15 +648,15 @@ function chart(id, d){
 $("l-uz").onclick = ()=>setLang("uz"); $("l-ru").onclick = ()=>setLang("ru"); $("l-en").onclick = ()=>setLang("en");
 function setLang(l){ if(l===LANG) return; LANG=l; try{sessionStorage.setItem("dlv_lang",l);}catch(e){} applyLang(); track("lang",{to:l}); }
 
-/* =============== HOOK (guess, then reveal) =============== */
-function chooseGuess(v,btn){
-  if(guess) return; guess = v; markGuess(v); track("quiz_guess",{v:v});
-}
-function markGuess(v){
-  [...$("hookOpts").children].forEach(b=>{ b.disabled=true; if(b.textContent==="39%") b.classList.add("right"); else if(b.textContent===v) b.classList.add("sel"); });
-  const r = $("reveal"); r.classList.add("show");
-  countTo($("bigNum"), 39, 900);
-}
+/* =============== HOOK (did you know: -39% counts up once visible) =============== */
+(function(){
+  const el=$("bigNum"), host=$("s0"); let done=false;
+  function go(){ if(done) return; done=true; el.textContent="−0"; countTo(el,39,900); }
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ go(); io.disconnect(); } },{threshold:.4});
+    io.observe(host);
+  }
+})();
 function countPlain(el, target, ms){
   if(REDUCED){ el.textContent = target; return; }
   const t0 = performance.now();
